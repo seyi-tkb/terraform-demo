@@ -8,7 +8,7 @@ terraform {
 }
 
 provider "google" {
-  project = "terraform-demo-484808"
+  project = "terraform-demo-485118"
   region  = "europe-west2"
 }
 
