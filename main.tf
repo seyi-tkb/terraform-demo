@@ -8,13 +8,14 @@ terraform {
 }
 
 provider "google" {
-  project = "terraform-demo-485118"
-  region  = "europe-west2"
+  credentials = file(var.credentials)
+  project     = var.project
+  region      = var.region
 }
 
 resource "google_storage_bucket" "terra-bkt" {
-  name          = "terraform-demo--terra-bkt" # which has to be globally unique
-  location      = "US"
+  name          = var.gcs_bucket_name # which has to be globally unique
+  location      = var.location
   force_destroy = true
 
   # after 3 days, delete files in bucket
@@ -36,4 +37,9 @@ resource "google_storage_bucket" "terra-bkt" {
       type = "AbortIncompleteMultipartUpload"
     }
   }
+}
+
+
+resource "google_bigquery_dataset" "terra-dtst" {
+  dataset_id = var.bq_dataset_name
 }
